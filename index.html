@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中外服饰文化科普互动平台</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style: none;
+            font-family: "Microsoft YaHei", 宋体;
+        }
+        /* 全局流光动画 */
+        @keyframes streamLight {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px #ffd700, 0 0 20px #ff6b6b; }
+            50% { box-shadow: 0 0 20px #4ecdc4, 0 0 35px #9d65c9; }
+            100% { box-shadow: 0 0 10px #ffd700, 0 0 20px #ff6b6b; }
+        }
+        /* 顶部全局导航 */
+        .top-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 16px;
+            background: linear-gradient(90deg, #8c1c13, #d48c38, #2a5c82, #80348e);
+            background-size: 400% 400%;
+            animation: streamLight 12s ease infinite;
+        }
+        .top-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 0 0 6px #000;
+            transition: all 0.3s;
+        }
+        .top-nav a:hover {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+        /* 炫彩Banner */
+        .banner {
+            height: 260px;
+            background: url("./img/top.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #521010;
+        }
+        .banner h1 {
+            font-size: 42px;
+            text-shadow: 0 0 8px #fff;
+            margin-bottom: 12px;
+        }
+        .banner p {
+            font-size: 20px;
+        }
+        /* 两大分类卡片容器 */
+        .main-card-wrap {
+            width: 85%;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .big-card {
+            height: 420px;
+            border-radius: 22px;
+            padding: 40px 30px;
+            cursor: pointer;
+            transition: all 0.4s;
+            animation: glow 4s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+        /* 唐代服饰主题配色 */
+        .card-tang {
+            background: url("./img/tang.png");
+            background-size: cover;
+            background=position: center;
+            background-repeat: no-repeat;
+        }
+        /* 宋代服饰主题配色 */
+        .card-song {
+            background: url("./img/song.png");
+            background-size: cover;
+            background=position: center;
+            background-repeat: no-repeat;
+        }
+        .big-card h2 {
+            font-size: 36px;
+            color: #fff;
+            text-shadow: 0 0 10px #222;
+            margin-bottom: 0px;
+        }
+        .big-card p {
+            font-size: 19px;
+            color: #fff;
+            line-height: 1.8;
+            text-shadow: 0 0 4px #333;
+            max-width: 330px;
+            text-align: left;
+            
+        }
+        /* 下拉子菜单弹窗 */
+        .sub-menu-mask {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 99;
+        }
+        .sub-menu-box {
+            width: 520px;
+            margin: 180px auto;
+            background: #fffdf8;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 0 40px #ffd700;
+        }
+        .sub-menu-box h3 {
+            font-size: 26px;
+            margin-bottom: 25px;
+            color: #8c1c13;
+            text-align: center;
+        }
+        .sub-item {
+            padding: 14px 20px;
+            margin: 12px 0;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #e8c888, #f2e0bc);
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .sub-item a {
+            font-size: 19px;
+            color: #441010;
+            text-decoration: none;
+            display: block;
+        }
+        .sub-item:hover {
+            transform: translateX(8px);
+            background: linear-gradient(90deg, #d49c40, #ffdd99);
+        }
+        .close-menu {
+            width: 100%;
+            margin-top: 25px;
+             padding: 12px;
+             border: none;
+             border-radius: 8px;
+             background: #888;
+             color: #fff;
+             font-size: 17px;
+             cursor: pointer;
+         }
+         /* 热门服饰轮播 */
+         .slide-box {
+             width: 85%;
+             margin: 0 auto 60px;
+             height: 200px;
+             border-radius: 16px;
+             background: linear-gradient(90deg, #74ebd5, #acb6e5);
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             font-size: 24px;
+             color: #1a365d;
+             font-weight: bold;
+             box-shadow: 0 0 15px #94bfff;
+         }
+         /* 悬浮AI助手、学习档案按钮 */
+         .float-tool {
+             position: fixed;
+             right: 35px;
+             bottom: 60px;
+             display: flex;
+             flex-direction: column;
+             gap: 20px;
+             z-index: 98;
+         }
+         .float-btn {
+             width: 60px;
+             height: 60px;
+             border-radius: 50%;
+             border: none;
+             color: #fff;
+             font-size: 14px;
+             cursor: pointer;
+             box-shadow: 0 0 12px #ff7878;
+             transition: 0.3s;
+         }
+         .btn-helper {
+             background: linear-gradient(135deg, #9d22f0, #e262b8);
+         }
+         .btn-record {
+             background: linear-gradient(135deg, #229df0, #36e2c2);
+         }
+         .float-btn:hover {
+             transform: scale(1.15);
+         }
+         /* 页脚 */
+         footer {
+             padding: 40px;
+             text-align: center;
+             background: #222;
+             color: #ddd;
+             font-size: 16px;
+         }
+     </style>
+ </head>
+ <body>
+     <!-- 顶部全局导航栏 -->
+     <nav class="top-nav">
+         <a href="index.html">首页</a>
+         <a href="page-exhibit.html">服饰博览馆</a>
+         <a href="page-dress.html">创意换装工坊</a>
+         <a href="page-game.html">趣味认知小游戏</a>
+         <a href="page-qa.html">文化知识问答馆</a>
+     </nav>
+     <!-- 炫彩首页Banner -->
+     <div class="banner">
+         <h1>唐宋服饰文化科普互动平台</h1>
+         <p>览大唐雍容衣冠，品大宋清雅衣韵</p>
+     </div>
+     <!-- 改版两大核心分类：唐代服饰、宋代服饰 -->
+     <div class="main-card-wrap">
+         <div class="big-card card-tang" onclick="openTangMenu()">
+             <h2>唐代传统服饰</h2>
+             <p>
+                 【盛唐风华服饰体系，包含齐胸襦裙、
+                    圆领袍、坦领半臂经典形制，
+                    发掘大唐服饰美学与时代文化。】
+             </p>
+         </div>
+         <div class="big-card card-song" onclick="openSongMenu()">
+             <h2>宋代传统服饰</h2>
+             <p>
+                 【宋代极简风雅衣冠体系，以宋制褙子、宋抹、
+                    旋裙、大袖衫为核心，配色素雅内敛，线条
+                    简约修长,感悟宋代文人服饰审美底蕴。】
+             </p>
+         </div>
+     </div>
+     <!-- 热门服饰轮播预览 -->
+     <div class="slide-box">
+         <span id="slideText">热门服饰展示：唐制齐胸襦裙 · 唐代圆领袍 · 宋制褙子 · 宋代旋裙</span>
+     </div>
+     <!-- 唐代服饰下拉子菜单弹窗 -->
+     <div class="sub-menu-mask" id="tangMask">
+         <div class="sub-menu-box">
+             <h3>唐代服饰 功能专区</h3>
+             <div class="sub-item">
+                 <a href="page-exhibit.html?type=tang">唐代服饰图鉴（历史知识科普）</a>
+             </div>
+             <div class="sub-item">
+                 <a href="page-dress.html">唐风造型创意换装工坊</a>
+             </div>
+             <div class="sub-item">
+                 <a href="page-game.html">唐代服饰纹样识图小游戏</a>
+             </div>
+             <div class="sub-item">
+                 <a href="page-qa.html?topic=tang">大唐服饰文化专题问答</a>
+             </div>
+             <button class="close-menu" onclick="closeTangMenu()">关闭</button>
+         </div>
+     </div>
+     <!-- 宋代服饰下拉子菜单弹窗 -->
+     <div class="sub-menu-mask" id="songMask">
+         <div class="sub-menu-box">
+             <h3>宋代服饰 功能专区</h3>
+             <div class="sub-item">
+                 <a href="page-exhibit.html?type=song">宋代服饰图鉴（历史文化科普）</a>
+             </div>
+             <div class="sub-item">
+                 <a href="page-dress.html">宋风穿搭创意换装工坊</a>
+             </div>
+             <div class="sub-item">
+                 <a href="page-game.html">宋代服饰形制分类小游戏</a>
+             </div>
+             <div class="sub-item">
+                 <a href="page-qa.html?topic=song">宋代衣冠美学知识问答</a>
+             </div>
+             <button class="close-menu" onclick="closeSongMenu()">关闭</button>
+         </div>
+     </div>
+     <!-- 全局悬浮通用组件 -->
+     <div class="float-tool">
+         <button class="float-btn btn-helper" onclick="helperOpen()">AI小助手</button>
+         <button class="float-btn btn-record" onclick="openRecord()">学习档案</button>
+     </div>
+     <!-- 页脚 -->
+     <footer>
+         唐宋服饰文化科普互动平台 | 传统服饰数字化科普项目
+     </footer>
+     <script>
+         // 全局本地存储工具 全站共用
+         const store = {
+             set(key,val){
+                 localStorage.setItem(key,JSON.stringify(val))
+             },
+             get(key){
+                 let res = localStorage.getItem(key);
+                 return res ? JSON.parse(res) : {}
+             }
+         }
+         // 初始化用户数据
+         function initUser(){
+             let data = store.get("userData");
+             if(!data.integral){
+                 let initData = {
+                     integral:0,
+                     gameRecord:[],
+                     errorQuestion:[],
+                     titleList:[],
+                     collectClothes:[]
+                 }
+                 store.set("userData",initData);
+             }
+         }
+         initUser();
+         // 弹窗控制函数（重命名为唐宋版本）
+         function openTangMenu(){
+             document.getElementById("tangMask").style.display = "block";
+         }
+         function closeTangMenu(){
+             document.getElementById("tangMask").style.display = "none";
+         }
+         function openSongMenu(){
+             document.getElementById("songMask").style.display = "block";
+         }
+         function closeSongMenu(){
+             document.getElementById("songMask").style.display = "none";
+         }
+         // 悬浮AI助手
+         function helperOpen(){
+             alert("服饰AI小助手：可查询唐宋服饰形制、纹样寓意、朝代历史礼仪，为你解读服饰专业知识点！");
+         }
+         // 打开学习档案
+         function openRecord(){
+             let user = store.get("userData");
+             let msg = `📚个人学习档案
+ 累计积分：${user.integral}
+ 游戏对局记录：${user.gameRecord.length}场
+ 解锁称号：${user.titleList.length>0 ? user.titleList.join("、"):"暂无"}
+ 收藏服饰数量：${user.collectClothes.length}`;
+             alert(msg);
+         }
+         // 首页文字自动轮播（同步更换为唐宋服饰内容）
+         let slideArr = ["唐制齐胸襦裙","唐代圆领官袍","唐代坦领半臂","宋制长款褙子","宋代旋裙","宋制大袖礼服"];
+         let slideIndex = 0;
+         setInterval(()=>{
+             slideIndex++;
+             if(slideIndex >= slideArr.length) slideIndex = 0;
+             document.getElementById("slideText").innerText = "热门服饰展示：" + slideArr[slideIndex];
+         },2200);
+     </script>
+ </body>
+ </html>
